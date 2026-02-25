@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>潮牌服装店门头设计AI · 街头工业风版</title>
+<style>
+*{
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+}
+body{
+  font-family: "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #121212 0%, #2A2A2A 100%);
+  min-height: 100vh;
+  padding-bottom: 60px;
+  color:#fff;
+}
+/* 顶部大标题长条 - 街头潮牌工业暗黑风 */
+.header{
+  width: 100%;
+  background: linear-gradient(90deg, #1A1A1A, #383838);
+  color: #fff;
+  text-align: center;
+  padding: 50px 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.header h1{
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.header p{
+  font-size: 16px;
+  opacity: 0.95;
+}
+/* 内容卡片 */
+.container{
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  color:#333;
+  border-radius: 20px;
+  padding: 45px 40px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+/* 输入提示 */
+.input-label{
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  text-align: left;
+  font-weight: 500;
+}
+/* 输入框 */
+.input-box{
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 16px;
+  border: 1px solid #DCDFE6;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.3s;
+  margin-bottom: 22px;
+}
+.input-box:focus{
+  border-color: #333;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.08);
+}
+/* 生成按钮 */
+.btn{
+  width: 100%;
+  padding: 17px;
+  background: linear-gradient(90deg, #222, #444);
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.btn:disabled{
+  background: #888;
+  cursor: not-allowed;
+  transform: none;
+}
+/* 结果区域 */
+.result{
+  max-width: 800px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+.item{
+  background: #fff;
+  color:#333;
+  padding: 18px 22px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  font-size: 15px;
+  border-left: 5px solid #222;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.item-text{
+  flex: 1;
+}
+/* 复制按钮 */
+.copy-btn{
+  padding: 8px 14px;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+.copy-btn:hover{
+  background: #000;
+}
+/* 已复制永久灰色样式 */
+.copy-btn.copied{
+  background: #cccccc !important;
+  color: #666666 !important;
+  cursor: default !important;
+}
+/* 一键复制全部 */
+.copy-all-box{
+  text-align: center;
+  margin-top: 20px;
+}
+.copy-all-btn{
+  padding: 12px 24px;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.copy-all-btn:hover{
+  background: #000;
+}
+</style>
+
+<!-- 顶部大标题 -->
+<div class="header">
+  <h1>🧿 潮牌服装店门头设计AI</h1>
+  <p>街头工业风｜铁板底板｜复古立体字｜粗犷个性高辨识度</p>
+</div>
+
+<!-- 内容区 -->
+<div class="container">
+  <div class="input-label">在此输入你的需求（品牌名/风格）：</div>
+  <input type="text" class="input-box" id="input" placeholder="例如：硬核街区 潮牌服装 铁板复古字 街头工业风">
+  <button class="btn" onclick="go()" id="generateBtn">✨ 生成10组提示词</button>
+</div>
+
+<!-- 结果展示区 -->
+<div class="result" id="result"></div>
+
+<script>
+// 潮牌服装店门头全套规则（完全按你写的）
+const 潮牌配置 = {
+  核心风格: "高辨识度、突出品牌个性、粗犷街头、工业风、潮流氛围、吸引年轻消费者、商业街沿街独立潮牌服装店门头",
+  材质组合: "铁板底板、复古立体字、做旧复古金属质感、硬朗粗犷金属质感、街头工业风元素",
+  色彩配色: "深灰、黑色、复古金属色、色彩协调、暖光突出质感",
+  字体排版: "品牌名最大、广告语次之、卖点最小、字体粗犷有力、街头复古风格",
+  光影要求: "白天自然光为主、光影自然均匀、突出铁板质感与复古字立体效果",
+  结构布局: "完整正立面、门头覆盖整间店铺宽度、落地玻璃门或橱窗、海报按门头比例合理排版、潮牌风格统一",
+  固定必含: "商业街沿街独立潮牌服装店门头、完整正立面、落地玻璃门或橱窗、品牌名、广告语、主卖点、产品海报、卖点海报、购买理由文字排版、铁板底板、复古立体字材质组合、粗犷个性街头风格、光影自然、色彩协调、海报按门头比例排版、高辨识度、非摊位、非附墙、非临时结构",
+  负向提示: "非摊位、非推车、非夜市临时铺、非挂靠招牌、非附墙门头、非临时结构",
+  禁止内容: "斜侧视、夜景、摊位、附墙招牌、临时结构、精致柔和风格"
+}
+
+let 当前需求 = ''
+let 所有提示词 = []
+
+// 随机选取
+function 随机取(arr, min, max) {
+  let count = Math.floor(Math.random() * (max - min + 1)) + min
+  let shuffled = [...arr].sort(() => Math.random() - 0.5)
+  return shuffled.slice(0, count).join('、')
+}
+
+// 生成单条（严格按你输出规则）
+function 生成单条(需求) {
+  return `${潮牌配置.核心风格}，${需求}，${潮牌配置.材质组合}，${潮牌配置.色彩配色}，${潮牌配置.字体排版}，${潮牌配置.光影要求}，${潮牌配置.结构布局}，${潮牌配置.固定必含}，${潮牌配置.负向提示}`
+}
+
+// 生成10组
+function 生成10组(需求) {
+  var arr = []
+  for(var i=0;i<10;i++){
+    arr.push(生成单条(需求))
+  }
+  return arr
+}
+
+// 复制单条 → 永久变灰
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied')
+  })
+}
+
+// 一键复制全部
+function copyAll() {
+  navigator.clipboard.writeText(所有提示词.join("\n\n")).then(() => {
+    alert("✅ 已复制全部 10 组潮牌服装店门头提示词！")
+  })
+}
+
+// 主生成逻辑
+function go() {
+  const btn = document.getElementById('generateBtn')
+  var val = document.getElementById('input').value.trim()
+  
+  if (!val) {
+    alert("请输入需求，例如：硬核街区 潮牌服装 铁板复古字 街头工业风")
+    return
+  }
+
+  btn.disabled = true
+  btn.innerText = "⏳ 正在生成..."
+
+  setTimeout(() => {
+    当前需求 = val
+    var list = 生成10组(当前需求)
+    所有提示词 = list
+    var html = ''
+    
+    list.forEach((item, index) => {
+      html += `
+      <div class="item">
+        <div class="item-text">${index+1}. ${item}</div>
+        <button class="copy-btn" onclick="copyText('${item.replace(/'/g, '&apos;')}', this)">复制</button>
+      </div>`
+    })
+    
+    html += `
+    <div class="copy-all-box">
+      <button class="copy-all-btn" onclick="copyAll()">📋 一键复制全部10组</button>
+    </div>`
+    
+    document.getElementById('result').innerHTML = html
+    btn.disabled = false
+    btn.innerText = "✨ 生成10组提示词"
+  }, 600)
+}
+</script>
+</body>
+</html>
